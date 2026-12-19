@@ -19,6 +19,8 @@ def parse_instant(value: str) -> datetime:
     if not isinstance(value, str) or not value.strip():
         raise ValueError("timestamp must be a non-empty string")
     text = value.strip()
+    if not re.search(r"[T ]\d{2}:\d{2}", text):
+        raise ValueError("timestamp must include a date and time")
     if text.endswith(("Z", "z")):
         text = text[:-1] + "+00:00"
     parsed = datetime.fromisoformat(text)

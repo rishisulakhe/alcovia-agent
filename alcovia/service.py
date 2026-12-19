@@ -149,6 +149,10 @@ class ToolService:
         student_id = self._required_string(args, "student_id")
         date_from = self._optional_string(args, "from")
         date_to = self._optional_string(args, "to")
+        if date_from is not None and not date_from:
+            raise ToolError("invalid_request", "'from' must be a date in YYYY-MM-DD format.")
+        if date_to is not None and not date_to:
+            raise ToolError("invalid_request", "'to' must be a date in YYYY-MM-DD format.")
         try:
             parsed_from = parse_iso_date(date_from).isoformat() if date_from else None
             parsed_to = parse_iso_date(date_to).isoformat() if date_to else None

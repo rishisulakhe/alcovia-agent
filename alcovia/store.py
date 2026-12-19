@@ -117,10 +117,9 @@ class DataStore:
 
     # --------------------------------------------------------------- actions
     def _clear_action_log(self) -> None:
-        try:
-            ACTION_LOG_PATH.unlink()
-        except FileNotFoundError:
-            pass
+        # Truncate rather than delete so readers can always open the log file.
+        ACTION_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        ACTION_LOG_PATH.write_text("", encoding="utf-8")
 
     def append_action(
         self,
